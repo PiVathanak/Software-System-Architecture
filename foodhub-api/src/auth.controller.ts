@@ -1,7 +1,7 @@
 import { Controller, Get, Post, Query, Req, Res, UnauthorizedException } from '@nestjs/common';
 import type { Request, Response } from 'express';
 import { randomBytes } from 'node:crypto';
-import { SESSIONS } from './data.js';
+import { SESSIONS } from './catalog/data.js';
  
 @Controller('v1')
 export class AuthController {
