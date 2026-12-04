@@ -5,10 +5,11 @@ import { InMemoryOrderRepository } from './in-memory-order.repository.js';
 import { ORDER_REPOSITORY } from './order.repository.js';
 import { OrdersController } from './orders.controller.js';
 import { OrdersService } from './orders.service.js';
+import { EventsPublisher } from './events.publisher.js';
  
 @Module({
   imports: [CatalogModule],
   controllers: [OrdersController],
-  providers: [OrdersService, { provide: ORDER_REPOSITORY, useClass: InMemoryOrderRepository }],
+  providers: [OrdersService, { provide: ORDER_REPOSITORY, useClass: InMemoryOrderRepository }, EventsPublisher],
 })
 export class OrderingModule {}
