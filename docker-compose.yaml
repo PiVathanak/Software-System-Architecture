@@ -4,13 +4,29 @@ services:
     container_name: foodhub_api
     ports:
       - "3000:3000"
-  primary:
+    environment:
+      RABBIT_URL: amqp://rabbitmq:5672
+      REDIS_URL: redis://cache:6379
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      cache:
+        condition: service_started
+  cache:
     image: redis:7
-    ports: ["6379:6379"]
-  replica:
-    image: redis:7
-    command: redis-server --replicaof primary 6379
-    ports: ["6380:6379"]
+    container_name: cache
+    ports:
+      - "6379:6379"
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
   frontend:
     build: ./foodhub-web
     container_name: foodhub_frontend
